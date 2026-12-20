@@ -2,7 +2,7 @@
 // M3 Expressive (catalog 1.1.2 추적): AGP 8.10.0 + Kotlin 2.1.21 + compose plugin
 plugins {
     id 'com.android.application' version '8.10.0' apply false
-    id 'org.jetbrains.kotlin.android' version '2.1.21' apply false
+    id 'org.jetbrains.kotlin.android' version '2.5.0' apply false
     id 'org.jetbrains.kotlin.plugin.compose' version '2.1.21' apply false
     id 'io.github.takahirom.roborazzi' version '1.50.0' apply false
 }
