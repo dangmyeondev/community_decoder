@@ -84,7 +84,7 @@ dependencies {
     implementation 'com.google.zxing:core:3.5.3'
     // Secure Encoder 호환 암호화: Argon2id + XChaCha20-Poly1305 (libsodium)
     implementation 'com.goterl:lazysodium-android:5.1.0@aar'
-    implementation 'net.java.dev.jna:jna:5.12.1@aar'
+    implementation 'net.java.dev.jna:jna:5.19.1@aar'
     testImplementation 'junit:junit:4.13.2'
     // README 스크린샷 생성/검증용 (JVM Robolectric + Roborazzi, 네트워크·실기기 불필요)
     testImplementation platform('androidx.compose:compose-bom-alpha:2025.06.02')
