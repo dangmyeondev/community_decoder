@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- M3 seed #6750A4 (라이트 primary) -->
+    <color name="ic_launcher_background">#6750A4</color>
+    <color name="widget_surface">#F3EDF7</color>
+    <color name="widget_stroke">#CAC4D0</color>
+    <color name="widget_primary">#6750A4</color>
+    <color name="widget_on_surface">#1D1B20</color>
+    <color name="widget_on_surface_variant">#49454F</color>
+</resources>

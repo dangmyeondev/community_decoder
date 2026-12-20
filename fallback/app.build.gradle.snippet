@@ -1,0 +1,11 @@
+// 폴백용 app/build.gradle 교체 조각: dependencies에서 material 제거
+// 사용법: app/build.gradle의 dependencies 블록을 아래로 교체 후
+// res/layout/activity_decode.xml <- fallback/activity_decode.fallback.xml 로 덮어쓰기
+// res/values/themes.xml <- fallback/themes.fallback.xml 로 덮어쓰기
+// res/drawable/card_bg.xml <- fallback/card_bg.xml 복사
+// DecodeActivity.kt / MainActivity.kt에서 com.google.android.material import를
+// framework 위젯(android.widget.Button 등)으로 교체 (주석 참고).
+
+dependencies {
+    // Material 없음 — 프레임워크만 사용
+}

@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 스플래시 로고와 통일: primaryContainer 둥근 타일 + SwapHoriz(인코딩/디코딩) -->
+    <path
+        android:fillColor="#EADDFF"
+        android:pathData="M42,18H66A24,24 0 0 1 90,42V66A24,24 0 0 1 66,90H42A24,24 0 0 1 18,66V42A24,24 0 0 1 42,18Z" />
+    <group
+        android:translateX="30"
+        android:translateY="30"
+        android:scaleX="2.0"
+        android:scaleY="2.0">
+        <path
+            android:fillColor="#21005D"
+            android:pathData="M6.99,11L3,15l3.99,4v-3H14v-2H6.99v-3zM21,9l-3.99,-4v3H10v2h7.01v3L21,9z" />
+    </group>
+</vector>

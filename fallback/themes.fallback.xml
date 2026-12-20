@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 폴백 테마: 프레임워크만 사용 (Material 의존성 0). 다크모드는 시스템 Material이 처리 -->
+    <style name="Theme.Base64Decoder" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/background_light</item>
+    </style>
+    <style name="Theme.Base64Decoder.Dialog" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

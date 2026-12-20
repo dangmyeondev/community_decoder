@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BASE64 Tools</string>
+    <string name="widget_desc">마지막 BASE64 해독 결과 표시</string>
+    <string name="tile_label">BASE64 Tools</string>
+    <string name="widget_title">BASE64 Tools</string>
+    <string name="widget_empty">기록 없음 — 앱에서 해독 시작</string>
+</resources>

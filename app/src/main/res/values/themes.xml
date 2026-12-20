@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose용 프레임워크 테마 (Views-Material 제거됨). 실제 색상/서체는 Compose MaterialTheme이 담당 -->
+    <style name="Theme.Base64Decoder" parent="android:Theme.Material.NoActionBar">
+        <!-- 콜드스타트: 스플래시와 이어지는 브랜드 컬러 (Compose가 surface를 덮음) -->
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+    </style>
+    <style name="Theme.Base64Decoder.Dialog" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

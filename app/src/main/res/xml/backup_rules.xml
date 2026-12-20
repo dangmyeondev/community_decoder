@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 이하 자동 백업 제외 규칙.
+  해독 기록(SQLite)과 자동 복사 규칙(평문 ID 등 민감값)은 기기 밖으로 백업하지 않는다.
+  기기 간 이동은 앱 내 백업/복원(SAF JSON)으로만 한다.
+-->
+<full-backup-content>
+    <exclude domain="database" path="b64_history.db" />
+    <exclude domain="database" path="b64_history.db-shm" />
+    <exclude domain="database" path="b64_history.db-wal" />
+    <exclude domain="database" path="b64_history.db-journal" />
+    <exclude domain="sharedpref" path="b64_autocopy.xml" />
+    <exclude domain="sharedpref" path="b64_saved_keys.xml" />
+</full-backup-content>

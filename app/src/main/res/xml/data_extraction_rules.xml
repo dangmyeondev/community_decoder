@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ 백업/기기 이전 제외 규칙.
+  해독 기록(SQLite)과 자동 복사 규칙(평문 ID 등 민감값)은 클라우드 백업·기기 이전 모두 제외.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="b64_history.db" />
+        <exclude domain="database" path="b64_history.db-shm" />
+        <exclude domain="database" path="b64_history.db-wal" />
+        <exclude domain="database" path="b64_history.db-journal" />
+        <exclude domain="sharedpref" path="b64_autocopy.xml" />
+        <exclude domain="sharedpref" path="b64_saved_keys.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="b64_history.db" />
+        <exclude domain="database" path="b64_history.db-shm" />
+        <exclude domain="database" path="b64_history.db-wal" />
+        <exclude domain="database" path="b64_history.db-journal" />
+        <exclude domain="sharedpref" path="b64_autocopy.xml" />
+        <exclude domain="sharedpref" path="b64_saved_keys.xml" />
+    </device-transfer>
+</data-extraction-rules>

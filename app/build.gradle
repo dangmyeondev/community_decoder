@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'io.github.takahirom.roborazzi'
+}
+
+android {
+    namespace 'com.example.base64decode'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.example.base64decode'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '2.1'
+    }
+
+    // Release signing: secrets come from local.properties (gitignored) or env.
+    // A debug build must stay buildable when signing credentials are absent.
+    def loc = new Properties()
+    def locFile = rootProject.file('local.properties')
+    if (locFile.exists()) locFile.withInputStream { loc.load(it) }
+    def relStorePath = loc.getProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE')
+    def relStorePass = loc.getProperty('RELEASE_STORE_PASSWORD') ?: System.getenv('RELEASE_STORE_PASSWORD')
+    def relKeyAlias = loc.getProperty('RELEASE_KEY_ALIAS') ?: System.getenv('RELEASE_KEY_ALIAS')
+    def relKeyPass = loc.getProperty('RELEASE_KEY_PASSWORD') ?: System.getenv('RELEASE_KEY_PASSWORD')
+
+    signingConfigs {
+        release {
+            if (relStorePath && relStorePass && relKeyAlias && relKeyPass) {
+                storeFile file(relStorePath)
+                storePassword relStorePass
+                keyAlias relKeyAlias
+                keyPassword relKeyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (relStorePath && relStorePass && relKeyAlias && relKeyPass && file(relStorePath).isFile()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {}
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+        freeCompilerArgs += [
+            '-opt-in=androidx.compose.material3.ExperimentalMaterial3Api',
+            '-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi'
+        ]
+    }
+
+    buildFeatures { compose true }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+dependencies {
+    // M3 Expressive (catalog 1.1.2 추적): bom-alpha 2025.06.02
+    // MaterialExpressiveTheme / ToggleButton+ButtonGroup / SplitButton /
+    // FAB menu / FloatingToolbar / WavyProgress 포함 (stable 2025.06.01에는 없음)
+    implementation platform('androidx.compose:compose-bom-alpha:2025.06.02')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.9.1'
+    implementation 'com.google.zxing:core:3.5.3'
+    // Secure Encoder 호환 암호화: Argon2id + XChaCha20-Poly1305 (libsodium)
+    implementation 'com.goterl:lazysodium-android:5.1.0@aar'
+    implementation 'net.java.dev.jna:jna:5.12.1@aar'
+    testImplementation 'junit:junit:4.13.2'
+    // README 스크린샷 생성/검증용 (JVM Robolectric + Roborazzi, 네트워크·실기기 불필요)
+    testImplementation platform('androidx.compose:compose-bom-alpha:2025.06.02')
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    testImplementation 'androidx.test:core:1.6.1'
+    testImplementation 'androidx.test.ext:junit:1.2.1'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.50.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.50.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-junit-rule:1.50.0'
+}
+
+// 스크린샷 테스트는 Robolectric 네이티브 그래픽이 필요하므로 기본 단위 테스트에서 제외한다.
+// README 이미지 갱신/검증: ./gradlew recordRoborazziDebug -Pscreenshots
+//                         ./gradlew verifyRoborazziDebug -Pscreenshots
+tasks.withType(Test).configureEach { testTask ->
+    if (!project.hasProperty('screenshots')) {
+        testTask.filter {
+            excludeTestsMatching 'com.example.base64decode.AppScreenshotTest'
+            excludeTestsMatching 'com.example.base64decode.AboutScreenshotTest'
+        }
+    }
+}
+
+// APK 복사는 명시적으로 실행한다. assembleDebug는 release 서명/설정에 의존하지 않는다.
+tasks.register('copyDebugToDownloads', Copy) {
+    dependsOn 'assembleDebug'
+    from layout.buildDirectory.file('outputs/apk/debug/app-debug.apk')
+    into new File(System.getProperty('user.home'), 'storage/downloads')
+    rename { 'base64tools.apk' }
+}
+tasks.register('copyReleaseToDownloads', Copy) {
+    dependsOn 'assembleRelease'
+    from layout.buildDirectory.file('outputs/apk/release/app-release.apk')
+    into new File(System.getProperty('user.home'), 'storage/downloads')
+    rename { 'base64tools-release.apk' }
+}
